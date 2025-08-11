@@ -6,6 +6,7 @@ import com.example.transactionchallenge.controller.dto.TransactionRequest;
 import com.example.transactionchallenge.controller.dto.TransactionResponse;
 import com.example.transactionchallenge.domain.entity.Account;
 import com.example.transactionchallenge.domain.entity.Transaction;
+import com.example.transactionchallenge.domain.entity.v2.TransactionV2;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -39,6 +40,17 @@ public class DomainConverter {
     public TransactionRequest toRequest(Transaction transaction) {
         return new TransactionRequest(transaction.getAccount().getId(),
                 transaction.getOperationType().getValue(),
-                transaction.getAmount());
+                transaction.getAmount(), 0.00);
+    }
+
+    public TransactionV2 toEntityV2(TransactionRequest transactionRequest, Account account) {
+        return new TransactionV2(account,
+                transactionRequest.operationTypeId(),
+                transactionRequest.amount());
+    }
+
+    public void toResponseV2(TransactionV2 transaction) {
+        //
+        // return
     }
 }

@@ -1,0 +1,44 @@
+
+// Payment discharge
+
+Preciso descontar o valor de uma transacao de pagament/purchase e saque/withdraw
+
+- desconto pode ser total ou parcial
+- a transacao precisa ter a "nocao" de um balance (cada transacao tem um balance)
+- amount continua sendo o valor original
+- operacao de payment -> desconta do balance (inicialmente amount = balance)
+- balance precisa chegar a zero! (zerou, "quitou")
+
+
+## Tratamentos especiais
+- o balance nunca pode ser negativo (o usuario fazer um payment > amount, NUNCA);
+
+## ASSUMINDO
+ - Vou assumir que eu preciso proteger o sistema!
+ - vou assumir que ele vai pagar apenas, ele nao vai aumentar o valor da transacao!
+ (por exemplo, ele aumenta o amount da transacao (apesar que parece nao ser complexo))
+
+## DUVIDA
+ - como eu faco o tratamento do payment > amount para o usuario?
+ Devo tratar no banco, assumo que o usuario nunca vai fazear um pagamento maior que o balance
+ ou devo proteger o sistema disso
+-- payment eu preciso fazer algo? tem channce de ser um valor negativo?
+
+## Passo a passo
+
+- Defino os schemas (e se faco um endpoint, v2)
+- Defino stub dos testes
+- Atualizo a tabela transaction para ter a coluna de balance
+- Adiciono controller + facade para fazer a operacao.
+
+## insights / pensamentos
+- atualizar o transactionRequest quebra ele me varios lugar, entao um pattern como o builder
+ eh bem vindo aqui
+- tests muito "copia e cola" poderiam ser parametrizados/taped
+- teste de update transaction balance pode ser parametrizado / ou gerado aleatoriamente.
+
+
+## Pontos para melhorar
+-- melhorar os testes (parametrized)
+-- melhorar relacao entre facade <-> transaction
+-- melhorar

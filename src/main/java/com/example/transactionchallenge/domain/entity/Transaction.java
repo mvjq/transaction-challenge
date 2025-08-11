@@ -72,4 +72,18 @@ public class Transaction {
     public LocalDateTime getTransactionDate() {
         return transactionDate;
     }
+
+    public void updateBalance(Double payment) {
+
+        // amount = 100
+        // payment=  -13.5
+        // payment = 18.7
+        //
+        double newBalance = ba - payment;
+        if (newBalance < 0) {
+            throw new IllegalStateException("Amount cant be negative after " +
+                                            "payment");
+        }
+        amount = newBalance;
+    }
 }

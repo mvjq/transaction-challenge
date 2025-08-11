@@ -1,16 +1,15 @@
 package com.example.transactionchallenge;
 
 
-import com.example.transactionchallenge.controller.dto.AccountRequest;
-import com.example.transactionchallenge.controller.dto.AccountResponse;
-import com.example.transactionchallenge.controller.dto.TransactionRequest;
-import com.example.transactionchallenge.controller.dto.TransactionResponse;
+import com.example.transactionchallenge.controller.dto.*;
 import com.example.transactionchallenge.domain.DomainConverter;
 import com.example.transactionchallenge.domain.OperationType;
 import com.example.transactionchallenge.domain.entity.Account;
 import com.example.transactionchallenge.domain.entity.Transaction;
+import com.example.transactionchallenge.domain.entity.v2.TransactionV2;
 import com.example.transactionchallenge.domain.repository.AccountRepository;
 import com.example.transactionchallenge.domain.repository.TransactionRepository;
+import com.example.transactionchallenge.domain.repository.v2.TransactionV2Repository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -35,6 +34,8 @@ public class TransactionServiceTest {
     private AccountRepository accountRepository;
     @Mock
     private DomainConverter domainConverter;
+    @Mock
+    private TransactionV2Repository transactionV2Repository;
 
     @InjectMocks
     private TransactionServiceImpl facade;
@@ -157,6 +158,33 @@ public class TransactionServiceTest {
         assertThrows(IllegalStateException.class,
                 () -> facade.createTransaction(request));
     }
+
+    // sucesso
+    @Test
+    // balance > 0
+    void updateTransactionBalancePartiallySucceed() {
+        // 100
+        // 13.5 e 18.7
+        var request = new TransactionRequestV2(1L, 13.5);
+        var transactionV2 = new TransactionV2();
+        when (transactionV2Repository.findById(1L)).thenReturn(Optional.of(transactionV2));
+
+        var response = facade.updateTransactionBalance(request);
+
+    }
+
+    @Test
+    // balance = 0
+    void updateTransactionBalanceTotalSucceed() {}
+
+    @Test
+    void updateTransactionBalanceTotalResultsNegativeBalanceThrows() {}
+
+    @Test
+    void updateTransactionBalancePartiallyResultsNegativeBalanceThrows() {}
+
+    @Test // fix-me this could be refactor to reuse another method
+    void updateTransactionAccountDontExistThrow() {}
 }
 
 
